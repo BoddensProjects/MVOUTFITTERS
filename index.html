@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mountain Valley Outfitters</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- CSS Reset & Base Styles --- */
+        :root {
+            --primary-green: #1a3a2a;
+            --dark-green: #11261c;
+            --accent-orange: #f45d01;
+            --text-light: #e0e0e0;
+            --text-dark: #333;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--dark-green);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+        
+        /* --- Animations --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Utility Classes --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-orange);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #d95100;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        .btn-secondary:hover {
+            background-color: #fff;
+            color: var(--primary-green);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+        }
+
+        /* --- Header & Navigation --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            background-color: rgba(26, 58, 42, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-orange);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://whatcanyoudo.earth/wp-content/uploads/2023/04/Conservation-of-forest-and-wildlife-scaled.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: left;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+        
+        .hero-buttons .btn {
+            margin-right: 15px;
+        }
+        
+        /* --- About Section --- */
+        .about {
+            background-color: #eef2f0;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            color: #555;
+            font-weight: 600;
+        }
+
+        .about-text h2 {
+            color: var(--primary-green);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            color: var(--text-dark);
+        }
+
+        .about-image {
+            flex: 1;
+        }
+        
+        .about-image img {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- Features Section --- */
+        .features {
+            background-color: var(--primary-green);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature-item {
+            padding: 30px;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-10px);
+            background-color: var(--dark-green);
+        }
+        
+        .feature-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+        .feature-item i {
+            font-size: 2.5rem;
+            color: var(--accent-orange);
+            margin-bottom: 20px;
+        }
+        
+        .feature-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        
+        /* --- Details Section --- */
+         .details {
+            background-color: #eef2f0;
+        }
+        
+        .details-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .details-text {
+            flex: 1;
+        }
+        
+        .details-text h3 {
+             color: #555;
+            font-weight: 600;
+        }
+
+        .details-text h2 {
+            color: var(--primary-green);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .details-text p {
+            color: var(--text-dark);
+        }
+        
+        .details-image {
+            flex: 1;
+        }
+
+        .details-image img {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+
+        /* --- Contact Section --- */
+        .contact {
+            background-color: var(--dark-green);
+        }
+        
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        
+        .contact-form h2 {
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-green);
+            border: 1px solid #2a4c3a;
+            border-radius: 5px;
+            color: var(--text-light);
+            font-family: var(--font-body);
+        }
+        
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #888;
+        }
+
+        .contact-info h2 {
+            margin-bottom: 20px;
+        }
+
+        .contact-info ul {
+            list-style: none;
+        }
+        
+        .contact-info ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #2a4c3a;
+        }
+        
+        .contact-info ul li:last-child {
+            border-bottom: none;
+        }
+
+        .contact-info ul li strong {
+            color: var(--accent-orange);
+            margin-right: 10px;
+        }
+
+        .social-icons {
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            font-size: 1.5rem;
+            margin-right: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-orange);
+        }
+        
+        /* --- Footer --- */
+        .footer-bottom {
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #aaa;
+            border-top: 1px solid #2a4c3a;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 992px) {
+            .section-title, .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .about-content, .details-content {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--primary-green);
+                flex-direction: column;
+                justify-content: center;
+                transition: right 0.4s ease-in-out;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                margin: 20px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+            
+            .features-grid, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                height: 80vh;
+                text-align: center;
+            }
+            
+            .hero-content {
+                margin: 0 auto;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .details-content {
+                flex-direction: column-reverse;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar container">
+            <a href="#" class="logo">MVOUTFITTERS</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Our Hunts</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                 <a href="#contact" class="btn btn-primary">Book Now</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="hero">
+            <div class="container">
+                <div class="hero-content fade-in">
+                    <h1>Your Premier Wilderness Hunting Experience</h1>
+                    <p>Embark on an unforgettable adventure in pristine landscapes with our expert guides. We are dedicated to providing world-class, fair-chase hunts.</p>
+                    <div class="hero-buttons">
+                        <a href="#features" class="btn btn-primary">Explore Hunts</a>
+                        <a href="#about" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-content fade-in">
+                    <div class="about-text">
+                        <h3>Our Guiding Philosophy</h3>
+                        <h2>Every Hunt, A Legacy</h2>
+                        <p>Mountain Valley Outfitters was founded on a deep respect for wildlife and the traditions of the hunt. We believe in ethical practices, conservation, and creating a profound connection between the hunter and the wild.</p>
+                        <p>Our team consists of lifelong outdoorsmen with intimate knowledge of the terrain and animal behavior, ensuring your hunt is not only successful but also safe and enriching.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.stockcake.com/public/7/3/4/734fbd68-feea-4490-8d57-12e999ac575a_large/rugged-outdoor-portrait-stockcake.jpg" alt="Hunter observing a deer in the wild">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="container">
+                <h2 class="section-title fade-in">Discover Your Perfect Hunt</h2>
+                <div class="features-grid">
+                    <div class="feature-item fade-in">
+                        <img src="https://as2.ftcdn.net/jpg/01/37/17/13/1000_F_137171354_gNx3aeh6jwg6Nuc5GmzVZak1xY2SPrcv.jpg" alt="Hunter aiming a rifle">
+                        <h3>Expert Quality Guides</h3>
+                        <p>Our licensed guides bring decades of combined experience, prioritizing your safety and success on every expedition.</p>
+                    </div>
+                    <div class="feature-item fade-in">
+                         <img src="https://images.unsplash.com/photo-1756814879169-e24584b0d6ad?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Rugged mountain landscape">
+                        <h3>Prime Private Lands</h3>
+                        <p>Gain exclusive access to thousands of acres of private, game-rich wilderness, managed for mature, trophy-class animals.</p>
+                    </div>
+                    <div class="feature-item fade-in">
+                         <img src="https://st.hzcdn.com/simgs/pictures/living-rooms/hunting-lodge-great-room-reclaimed-designworks-img~1fe1c657001183bf_14-0897-1-a003b04.jpg" alt="Comfortable hunting lodge">
+                        <h3>Full-Service Comfort</h3>
+                        <p>From comfortable lodging and hearty meals to field dressing, we handle all the details so you can focus on the hunt.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+         <section class="details" id="details">
+            <div class="container">
+                <div class="details-content fade-in">
+                    <div class="details-text">
+                        <h3>What to Expect</h3>
+                        <h2>A True Backcountry Hunt</h2>
+                        <p>Our hunts are challenging, rewarding, and fully immersive. You'll traverse rugged terrain, face the elements, and test your skills in the heart of the wild. We cater to all experience levels, customizing the adventure to your abilities and goals.</p>
+                        <p>We provide top-tier equipment recommendations and pre-trip planning to ensure you arrive prepared for the hunt of a lifetime. It's more than a trophy; it's an experience etched in memory.</p>
+                    </div>
+                    <div class="details-image">
+                        <img src="https://img.freepik.com/premium-photo/two-hunters-with-binoculars-ready-hunt-holding-gun-walking-forest_650851-2537.jpg" alt="Two hunters in a forest environment">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="contact-wrapper fade-in">
+                    <div class="contact-form">
+                        <h2>Get In Touch</h2>
+                        <p>Have questions or ready to book your adventure? Fill out the form and our team will get back to you shortly.</p>
+                        <form>
+                            <div class="form-group">
+                                <input type="text" name="name" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" name="email" placeholder="Your Email" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                    <div class="contact-info">
+                        <h2>Contact Information</h2>
+                        <ul>
+                            <li><strong>Phone:</strong> (555) 123-4567</li>
+                            <li><strong>Email:</strong> contact@mvoutfitters.com</li>
+                            <li><strong>Location:</strong> Aspen Valley, CO, USA</li>
+                        </ul>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="footer-bottom">
+        <div class="container">
+            <p>&copy; 2025 Mountain Valley Outfitters. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- JavaScript for Interactivity ---
+
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile nav when a link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll Animations
+        const faders = document.querySelectorAll('.fade-in');
+        
+        const appearOptions = {
+            threshold: 0.2, // Trigger when 20% of the element is visible
+            rootMargin: "0px 0px -50px 0px" // Start animation a bit before it's fully in view
+        };
+        
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('visible');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+        
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+
+    </script>
+</body>
+</html>
